@@ -1,35 +1,13 @@
 spring:
+  data:
+    redis:
+      HOST: ${REDIS_HOST:localhost}
+      PORT: ${REDIS_PORT:6379}
+      PASSWORD: ${REDIS_PASSWORD:}
+      TIMEOUT: ${REDIS_TIMEOUT:300}
   threads:
     virtual:
       enabled: true
-  cloud.gateway.mvc:
-    routesMap:
-      configRoute1:
-        uri: lb://httpbin
-        predicates:
-          - Path=/anything/configroute1
-        filters:
-          - name: AddRequestHeader
-            args:
-              name: X-Test
-              values: configRoute1
-      configRoute2:
-        id: route2CustomId
-        uri: lb://httpbin
-        predicates:
-          - Path=/anything/configroute2
-        filters:
-          - AddRequestHeader=X-Test,configRoute2
-#      configRoute3:
-#        uri: lb://httpbin
-#        predicates:
-#          - Path=/anything/configroute3
-#        filters:
-#          - AddRequestHeader=X-Test,configRoute3
-logging:
-  level:
-    org.springframework.cloud.gateway.server.mvc: TRACE
-    org.springframework.web: TRACE
 management:
   endpoints:
     web:
