@@ -1,0 +1,106 @@
+@baseUrl = http://localhost:8080
+
+### Fallback Endpoint
+GET {{baseUrl}}/fallback
+
+### Json User Login
+POST {{baseUrl}}/json/login
+anil: senocak
+host: api.turkcell.com.tr
+Content-Type: Application/json
+
+{
+  "email": "anil@senocak.com",
+  "password": "anil@senocak.com"
+}
+
+> {%
+    client.global.set("token", response.body.token);
+%}
+
+### Json User Profile
+GET {{baseUrl}}/json/profile
+anil: senocak
+host: api.turkcell.com.tr
+Authorization: Bearer {{token}}
+
+### Json User Create
+POST {{baseUrl}}/json/users
+anil: senocak
+host: api.turkcell.com.tr
+Content-Type: Application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "anil2@senocak.com",
+  "password": "anil@senocak.com"
+}
+
+### Internal Server Error Simulation
+GET {{baseUrl}}/json/ise
+anil: senocak
+host: api.turkcell.com.tr
+Authorization: Bearer {{token}}
+
+### Json Users List
+GET {{baseUrl}}/json/users
+anil: senocak
+host: api.turkcell.com.tr
+Authorization: Bearer {{token}}
+
+
+
+# ------------------ Using localhost:4000 for json-server ------------------
+
+
+### Json User Login
+POST http://localhost:4000/login
+Content-Type: Application/json
+
+{
+  "email": "anil@senocak.com",
+  "password": "anil@senocak.com"
+}
+
+> {%
+    client.global.set("token", response.body.token);
+%}
+
+### Json User Register
+POST http://localhost:4000/register
+Content-Type: Application/json
+
+{
+  "email": "anil@senocak.com",
+  "password": "anil@senocak.com"
+}
+
+### Json User profile
+GET http://localhost:4000/profile
+Authorization: Bearer {{token}}
+
+### Json Get Users
+GET http://localhost:4000/users
+Authorization: Bearer {{token}}
+
+> {%
+    client.global.set("firstUser", response.body[0].id);
+%}
+
+### Json Get User
+GET http://localhost:4000/users/{{firstUser}}
+Authorization: Bearer {{token}}
+
+### Json Update User
+PATCH http://localhost:4000/users/{{firstUser}}
+Authorization: Bearer {{token}}
+Content-Type: Application/json
+
+{
+  "email": "updated@senocak.com",
+  "password": "upodated@senocak.com2"
+}
+
+### Json Delete User
+DELETE http://localhost:4000/users/{{firstUser}}
+Authorization: Bearer {{token}}

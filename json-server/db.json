@@ -1,0 +1,15 @@
+{
+  "users": [
+    {
+      "id": 7728670.865631626,
+      "email": "anil@senocak.com",
+      "password": "$2b$10$bzW0LghouXXLfa/WUyZGo.giJqQGXeYBu21HiZP.Zs6tkV1qkiFfe",
+      "createdAt": "2026-02-02T10:53:20.847Z"
+    },
+    {
+      "name": "anil@senocak.com",
+      "password": "anil@senocak.com",
+      "id": 7728671.865631626
+    }
+  ]
+}

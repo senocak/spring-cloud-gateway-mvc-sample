@@ -1,0 +1,48 @@
+### Health
+GET http://localhost:4000/health/
+
+### Register a new user
+POST http://localhost:4000/register
+Content-Type: application/json
+
+{
+  "email": "{{$random.email}}",
+  "password": "bestPassw0rd"
+}
+
+> {%
+    client.global.clearAll()
+    client.global.set("token", response.body.token)
+    client.global.set("email", response.body.user.email)
+%}
+
+### Login
+POST http://localhost:4000/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "bestPassw0rd"
+}
+
+> {%
+    client.global.clearAll()
+    client.global.set("token", response.body.token)
+    client.global.set("email", response.body.user.email)
+%}
+
+### Profile
+PATCH http://localhost:4000/profile
+Authorization: Bearer {{token}}
+
+### Posts
+GET http://localhost:4000/posts
+Authorization: Bearer {{token}}
+
+### Comments
+GET http://localhost:4000/comments
+Authorization: Bearer {{token}}
+
+### Comments
+GET http://localhost:4000/ise
+Authorization: Bearer {{token}}
