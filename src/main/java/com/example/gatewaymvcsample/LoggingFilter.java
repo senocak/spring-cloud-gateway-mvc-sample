@@ -1,5 +1,6 @@
 package com.example.gatewaymvcsample;
 
+import jakarta.annotation.Nonnull;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -24,27 +25,23 @@ public class LoggingFilter extends OncePerRequestFilter implements Ordered {
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-            throws ServletException, IOException {
-
-        ContentCachingRequestWrapper wrappedRequest = new ContentCachingRequestWrapper(request);
-        ContentCachingResponseWrapper wrappedResponse = new ContentCachingResponseWrapper(response);
-
+    protected void doFilterInternal(final @Nonnull HttpServletRequest request, final @Nonnull HttpServletResponse response,
+                                    final FilterChain filterChain) throws ServletException, IOException {
+        final ContentCachingRequestWrapper wrappedRequest = new ContentCachingRequestWrapper(request);
+        final ContentCachingResponseWrapper wrappedResponse = new ContentCachingResponseWrapper(response);
         logRequest(wrappedRequest);
-
         filterChain.doFilter(wrappedRequest, wrappedResponse);
-
         logResponse(wrappedResponse);
         wrappedResponse.copyBodyToResponse(); // important!
     }
 
-    private void logRequest(ContentCachingRequestWrapper request) throws IOException {
-        String requestBody = new String(request.getContentAsByteArray(), request.getCharacterEncoding());
+    private void logRequest(final @Nonnull ContentCachingRequestWrapper request) throws IOException {
+        final String requestBody = new String(request.getContentAsByteArray(), request.getCharacterEncoding());
         log.info("Incoming request: {} {} - body: {}", request.getMethod(), request.getRequestURI(), requestBody);
     }
 
-    private void logResponse(ContentCachingResponseWrapper response) throws IOException {
-        String responseBody = new String(response.getContentAsByteArray(), response.getCharacterEncoding());
+    private void logResponse(final @Nonnull ContentCachingResponseWrapper response) throws IOException {
+        final String responseBody = new String(response.getContentAsByteArray(), response.getCharacterEncoding());
         log.info("Outgoing response: status={} - body: {}", response.getStatus(), responseBody);
     }
 }

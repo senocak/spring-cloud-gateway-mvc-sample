@@ -8,12 +8,12 @@ import org.springframework.web.bind.annotation.RestController;
 @SpringBootApplication
 @RestController
 public class GatewayMvcApplication {
-	public static void main(String[] args) {
-		SpringApplication.run(GatewayMvcApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(GatewayMvcApplication.class, args);
+    }
 
-	@RequestMapping("/fallback")
-	public String fallback() {
-		return "fallback";
-	}
+    @RequestMapping(value = "/fallback")
+    public String fallback() {
+        return "fallback";
+    }
 }

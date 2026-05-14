@@ -99,6 +99,7 @@ public class RoutesConfiguration {
                 path = path.and(host(apiRoute.getHost()));
             route = route.before(adaptCachedBody());
             route = route.route(path, http(apiRoute.getUri()));
+            //route = route.route(path, http()).before(uri(apiRoute.getUri()));
             if (apiRoute.getRewritePath() != null) {
                 final String[] strings = apiRoute.getRewritePath().split(":");
                 route = route.before(rewritePath(strings[0], strings[1]));
@@ -160,8 +161,8 @@ public class RoutesConfiguration {
                 //.withAttribute(MvcUtils.GATEWAY_ROUTE_ID_ATTR, circuitBreaker.getName() != null ? circuitBreaker.getName(): "circuitbreakergatewayfallback");
             }
         }
-//		route = route.onError(Exception.class, (throwable, request) ->
-//				ServerResponse.status(HttpStatus.EXPECTATION_FAILED).build());
+        route = route.onError(Exception.class, (throwable, request) ->
+                ServerResponse.status(HttpStatus.EXPECTATION_FAILED).build());
         return route.build();
     }
 
@@ -174,7 +175,7 @@ public class RoutesConfiguration {
                 .withSsl(false)
                 .build());
         final StatefulRedisConnection<String, byte[]> redisConnection = redisClient.connect(RedisCodec.of(StringCodec.UTF8, ByteArrayCodec.INSTANCE));
-        LettuceBasedProxyManager<String> build = LettuceBasedProxyManager.builderFor(redisConnection)
+        final LettuceBasedProxyManager<String> build = LettuceBasedProxyManager.builderFor(redisConnection)
                 .withExpirationStrategy(ExpirationAfterWriteStrategy.basedOnTimeForRefillingBucketUpToMax(Duration.ofMinutes(1L)))
                 .build();
         return build.asAsync();
